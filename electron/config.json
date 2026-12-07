@@ -1,4 +1,4 @@
 {
-  "apiOrigin": "http://127.0.0.1:3000",
-  "webOrigin": "http://localhost:5173"
+  "apiOrigin": "https://gamevault-api-d2cu.onrender.com",
+  "webOrigin": "https://gamevault-web-flhy.onrender.com"
 }
