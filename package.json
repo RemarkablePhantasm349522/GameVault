@@ -1,0 +1,25 @@
+{
+  "name": "gamevault",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "GameVault — Gestor personal de colección de videojuegos (Web + Electron)",
+  "main": "electron/main.js",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev:server": "npm --workspace=server run dev",
+    "dev:client": "npm --workspace=client run dev",
+    "build": "npm --workspace=client run build",
+    "test": "npm --workspace=server test",
+    "check:atlas": "npm --workspace=server run check:atlas",
+    "desktop": "npm run build && electron .",
+    "package:win": "npm run build && electron-builder --config electron/builder.yml --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  }
+}

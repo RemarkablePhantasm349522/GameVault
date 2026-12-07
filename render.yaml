@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: gamevault-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --workspace=server --omit=dev
+    startCommand: node server/src/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: WEB_ORIGIN
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+
+  - type: web
+    name: gamevault-web
+    runtime: static
+    buildCommand: npm install --workspace=client && npm run build
+    staticPublishPath: client/dist
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://gamevault-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html

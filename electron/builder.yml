@@ -1,0 +1,17 @@
+appId: com.gamevault.desktop
+productName: GameVault
+directories:
+  output: release
+files:
+  - electron/**/*
+  - client/dist/**/*
+  - package.json
+win:
+  target:
+    - portable
+mac:
+  target:
+    - zip
+linux:
+  target:
+    - AppImage
